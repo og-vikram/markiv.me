@@ -1,14 +1,50 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter } from "next/font/google";
+import {
+  Inter,
+  JetBrains_Mono,
+  Newsreader,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import SmoothScroll from "@/components/SmoothScroll";
 
-const dmsans = DM_Sans({ subsets: ["latin"] });
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Vikram Sridhar",
-  description: "Vikram's portfolio",
+  title: {
+    default: "Vikram Sridhar — Software Engineer",
+    template: "%s — Vikram Sridhar",
+  },
+  description:
+    "Vikram Sridhar is a software engineer based in the New York City metro area.",
 };
 
 export default function RootLayout({
@@ -17,12 +53,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={dmsans.className}>
+    <html
+      lang="en"
+      className="scroll-smooth"
+      suppressHydrationWarning
+    >
+      <body
+        className={`${newsreader.variable} ${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} bg-light-background font-body text-light-on-surface antialiased transition-colors duration-state-change dark:bg-dark-background dark:text-dark-on-surface`}
+      >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          disableTransitionOnChange
+          defaultTheme="light"
+          enableSystem={false}
+          storageKey="theme"
         >
           {children}
         </ThemeProvider>
