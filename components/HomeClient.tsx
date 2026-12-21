@@ -4,7 +4,7 @@ import { useState } from "react";
 import SiteHeader, { type NavTab } from "./SiteHeader";
 import MobileBottomNav from "./MobileBottomNav";
 import MobileFooter from "./MobileFooter";
-import ProjectList from "./ProjectList";
+import AboutContent from "./AboutContent";
 import PostList from "./PostList";
 import type { PostMeta } from "@/lib/content";
 
@@ -69,22 +69,13 @@ export default function HomeClient({ posts }: { posts: PostMeta[] }) {
           </p>
         </section>
 
-        {/* Projects panel */}
+        {/* About panel */}
         <section
-          id="panel-projects"
-          aria-label="Projects"
-          hidden={activeTab !== "projects"}
-          className="flex max-w-xl flex-col gap-gutter-md md:gap-gutter-lg"
+          id="panel-about"
+          aria-label="About"
+          hidden={activeTab !== "about"}
         >
-          <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
-            <h1 className="text-balance font-display text-display-mobile text-light-on-surface dark:text-dark-on-surface md:text-display-lg">
-              Projects
-            </h1>
-            <p className={narrative}>
-              A few things I&apos;ve built or worked on.
-            </p>
-          </div>
-          <ProjectList />
+          <AboutContent />
         </section>
 
         {/* Writing panel */}

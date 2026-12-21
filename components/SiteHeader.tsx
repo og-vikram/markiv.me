@@ -4,11 +4,11 @@ import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import SocialLinks from "./SocialLinks";
 
-export type NavTab = "home" | "projects" | "blog";
+export type NavTab = "home" | "about" | "blog";
 
 const navItems: { id: NavTab; label: string; href: string }[] = [
   { id: "home", label: "Home", href: "/" },
-  { id: "projects", label: "Projects", href: "/projects" },
+  { id: "about", label: "About", href: "/about" },
   { id: "blog", label: "Blog", href: "/blog" },
 ];
 

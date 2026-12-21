@@ -14,8 +14,42 @@ export const profile = {
   email: "hello@markiv.me",
   github: "https://github.com/",
   linkedin: "https://www.linkedin.com/",
+  spotify: "https://open.spotify.com/user/mmarkiv7",
   footerLocation: "New York",
 };
+
+export type Interest = {
+  title: string;
+  description: string;
+};
+
+export const interests: Interest[] = [
+  {
+    title: "Human-computer interaction",
+    description:
+      "How interfaces feel and how people actually use the tools they're given.",
+  },
+  {
+    title: "Deep learning and LLMs",
+    description:
+      "Reading papers, evaluating language models, and running small experiments to see where they fail.",
+  },
+  {
+    title: "Hardware and mechanical keyboards",
+    description:
+      "Hand-wiring and programming keyboards, and taking apart other things to see how they work.",
+  },
+  {
+    title: "Small automations",
+    description:
+      "Writing short scripts that remove repetitive steps and save a few minutes every day.",
+  },
+  {
+    title: "Design and typography",
+    description:
+      "Books and writing about design, systems thinking, and interfaces.",
+  },
+];
 
 export type Project = {
   title: string;

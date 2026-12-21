@@ -5,20 +5,20 @@ import {
   IconArticle,
   IconAt,
   IconHome,
-  IconStack2,
+  IconUser,
 } from "@tabler/icons-react";
 import { profile } from "@/lib/content";
 import type { NavTab } from "./SiteHeader";
 
 const navItems: { id: NavTab; label: string; href: string }[] = [
   { id: "home", label: "Home", href: "/" },
-  { id: "projects", label: "Projects", href: "/projects" },
+  { id: "about", label: "About", href: "/about" },
   { id: "blog", label: "Blog", href: "/blog" },
 ];
 
 const icons = {
   home: IconHome,
-  projects: IconStack2,
+  about: IconUser,
   blog: IconArticle,
 } as const;
 
