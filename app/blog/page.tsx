@@ -20,7 +20,7 @@ export default function BlogPage() {
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-gutter-lg pb-section pt-gutter-sm md:pt-gutter-lg">
         <section className="flex max-w-xl flex-col gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm">
+          <div className="reveal-up flex flex-col gap-gutter-sm">
             <h1 className="text-balance font-display text-display-mobile text-light-on-surface dark:text-dark-on-surface md:text-display-lg">
               Writing
             </h1>

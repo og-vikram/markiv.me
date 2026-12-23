@@ -22,6 +22,31 @@ html.dark {
   background-color: rgba(94, 234, 212, 0.25);
 }
 
+/* Banner gradient palette (shared by Hazeglow and the CSS fallback) */
+:root {
+  --banner-haze-base: #f5e6f1;
+  --banner-haze-1: #f4a9ce;
+  --banner-haze-2: #f0b9df;
+  --banner-haze-3: #dfc0f2;
+  --banner-haze-4: #c6b4f2;
+  --banner-haze-5: #b7c3f5;
+  --banner-haze-6: #aed5f6;
+  --banner-haze-7: #cde4fc;
+  --banner-haze-8: #e7bfe7;
+}
+
+.dark {
+  --banner-haze-base: #17131c;
+  --banner-haze-1: #a24673;
+  --banner-haze-2: #8d4d86;
+  --banner-haze-3: #7757a6;
+  --banner-haze-4: #5f60b5;
+  --banner-haze-5: #4c76ae;
+  --banner-haze-6: #3e6090;
+  --banner-haze-7: #6b4f98;
+  --banner-haze-8: #83446f;
+}
+
 /* Animated pastel mesh banner */
 .banner-gradient {
   position: absolute;
@@ -29,11 +54,11 @@ html.dark {
   overflow: hidden;
   background: linear-gradient(
     115deg,
-    #f8d4e0 0%,
-    #edd5f0 30%,
-    #d7cdf2 55%,
-    #c7dcf4 78%,
-    #d9e8fa 100%
+    var(--banner-haze-1) 0%,
+    var(--banner-haze-3) 30%,
+    var(--banner-haze-4) 55%,
+    var(--banner-haze-6) 78%,
+    var(--banner-haze-7) 100%
   );
 }
 
@@ -51,9 +76,9 @@ html.dark {
   height: 150%;
   left: -8%;
   top: -35%;
-  background: #f3aacb;
-  animation-duration: 24s;
-  animation-delay: -6s;
+  background: var(--banner-haze-1);
+  animation-duration: 12s;
+  animation-delay: -3s;
 }
 
 .banner-blob-2 {
@@ -61,9 +86,9 @@ html.dark {
   height: 140%;
   left: 24%;
   top: -25%;
-  background: #e2b7e6;
-  animation-duration: 19s;
-  animation-delay: -11s;
+  background: var(--banner-haze-3);
+  animation-duration: 10s;
+  animation-delay: -6s;
 }
 
 .banner-blob-3 {
@@ -71,9 +96,9 @@ html.dark {
   height: 150%;
   right: -8%;
   top: -40%;
-  background: #c9b5ef;
-  animation-duration: 27s;
-  animation-delay: -3s;
+  background: var(--banner-haze-4);
+  animation-duration: 14s;
+  animation-delay: -2s;
 }
 
 .banner-blob-4 {
@@ -81,9 +106,9 @@ html.dark {
   height: 130%;
   left: 34%;
   bottom: -50%;
-  background: #b9bdf2;
-  animation-duration: 22s;
-  animation-delay: -14s;
+  background: var(--banner-haze-5);
+  animation-duration: 11s;
+  animation-delay: -7s;
 }
 
 .banner-blob-5 {
@@ -91,9 +116,9 @@ html.dark {
   height: 130%;
   right: 2%;
   bottom: -40%;
-  background: #b4d4f5;
-  animation-duration: 25s;
-  animation-delay: -9s;
+  background: var(--banner-haze-6);
+  animation-duration: 13s;
+  animation-delay: -5s;
 }
 
 .banner-grain {
@@ -103,6 +128,10 @@ html.dark {
   mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 180px 180px;
+}
+
+.dark .banner-grain {
+  opacity: 0.24;
 }
 
 @keyframes banner-drift {
@@ -122,6 +151,92 @@ html.dark {
   .banner-blob {
     animation: none;
   }
+}
+
+/* Text entrance animation */
+@keyframes text-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-up {
+  animation: text-slide-up 700ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.reveal-stagger > * {
+  animation: text-slide-up 700ms cubic-bezier(0.42, 0, 0.58, 1) both;
+}
+
+.reveal-stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.reveal-stagger > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.reveal-stagger > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.reveal-stagger > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.reveal-stagger > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+
+.reveal-stagger > *:nth-child(7) {
+  animation-delay: 360ms;
+}
+
+.reveal-stagger > *:nth-child(8) {
+  animation-delay: 420ms;
+}
+
+.reveal-stagger > *:nth-child(9) {
+  animation-delay: 480ms;
+}
+
+.reveal-stagger > *:nth-child(10) {
+  animation-delay: 540ms;
+}
+
+.reveal-stagger > *:nth-child(11) {
+  animation-delay: 600ms;
+}
+
+.reveal-stagger > *:nth-child(12) {
+  animation-delay: 660ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-stagger > * {
+    animation: none;
+  }
+}
+
+/* Theme swap view transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 /* Spotify widget equalizer */

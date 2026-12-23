@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Hazeglow } from "hazeglow";
+import { bannerHazeConfig } from "@/lib/banner";
 import ThemeToggle from "./ThemeToggle";
 import SocialLinks from "./SocialLinks";
 
@@ -24,10 +26,7 @@ export default function SiteHeader({
   return (
     <header className="relative w-full">
       <div className="relative h-48 w-full overflow-hidden md:h-64">
-        <div
-          aria-hidden="true"
-          className="banner-gradient opacity-95 transition-opacity duration-state-change dark:opacity-50"
-        >
+        <div aria-hidden="true" className="banner-gradient opacity-95">
           <span className="banner-blob banner-blob-1" />
           <span className="banner-blob banner-blob-2" />
           <span className="banner-blob banner-blob-3" />
@@ -35,14 +34,27 @@ export default function SiteHeader({
           <span className="banner-blob banner-blob-5" />
           <div className="banner-grain" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-light-background dark:to-dark-background" />
+        <Hazeglow
+          config={bannerHazeConfig}
+          className="banner-haze"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-light-background dark:to-dark-background"
+        />
 
         <div className="absolute right-gutter-md top-gutter-md z-20 md:hidden">
           <ThemeToggle className="h-9 w-9 bg-light-surface/85 dark:bg-dark-surface-elevated/90" />
         </div>
       </div>
 
-      <div className="relative -mt-6 mx-auto hidden max-w-4xl flex-wrap items-center justify-between gap-gutter-md px-gutter-lg pb-gutter-lg md:flex">
+      <div className="relative z-10 -mt-6 mx-auto hidden max-w-4xl flex-wrap items-center justify-between gap-gutter-md px-gutter-lg pb-gutter-lg md:flex">
         <nav aria-label="Primary navigation">
           <ul className="flex items-center gap-gutter-sm">
             {navItems.map((item) => {

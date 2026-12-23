@@ -66,7 +66,7 @@ export default function PostList({
   linkTitles?: boolean;
 }) {
   return (
-    <div className="divide-y divide-light-outline-variant border-t border-light-outline-variant dark:divide-dark-outline-variant dark:border-dark-outline-variant">
+    <div className="reveal-stagger divide-y divide-light-outline-variant border-t border-light-outline-variant dark:divide-dark-outline-variant dark:border-dark-outline-variant">
       {items.map((post) => (
         <PostRow key={post.slug} post={post} linkTitle={linkTitles} />
       ))}

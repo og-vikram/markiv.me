@@ -13,7 +13,7 @@ export default function AboutContent() {
     <div className="flex max-w-xl flex-col gap-gutter-xl">
       <section
         aria-labelledby="about-heading"
-        className="flex flex-col gap-gutter-md"
+        className="reveal-stagger flex flex-col gap-gutter-md"
       >
         <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
           <h1
@@ -53,10 +53,13 @@ export default function AboutContent() {
         aria-labelledby="about-interests-heading"
         className="flex flex-col gap-gutter-md"
       >
-        <h2 id="about-interests-heading" className={sectionHeading}>
+        <h2
+          id="about-interests-heading"
+          className={`reveal-up ${sectionHeading}`}
+        >
           Interests
         </h2>
-        <div className="divide-y divide-light-outline-variant border-t border-light-outline-variant dark:divide-dark-outline-variant dark:border-dark-outline-variant">
+        <div className="reveal-stagger divide-y divide-light-outline-variant border-t border-light-outline-variant dark:divide-dark-outline-variant dark:border-dark-outline-variant">
           {interests.map((interest) => (
             <article
               key={interest.title}
@@ -77,7 +80,7 @@ export default function AboutContent() {
         aria-labelledby="about-projects-heading"
         className="flex flex-col gap-gutter-md"
       >
-        <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+        <div className="reveal-up flex flex-col gap-gutter-xs md:gap-gutter-sm">
           <h2 id="about-projects-heading" className={sectionHeading}>
             Projects
           </h2>
@@ -90,7 +93,7 @@ export default function AboutContent() {
 
       <section
         aria-labelledby="about-listening-heading"
-        className="flex flex-col gap-gutter-md"
+        className="reveal-stagger flex flex-col gap-gutter-md"
       >
         <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
           <h2 id="about-listening-heading" className={sectionHeading}>

@@ -52,7 +52,7 @@ export default function ArticlePage({ params }: Props) {
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-gutter-lg pb-section pt-gutter-sm md:pt-gutter-lg">
         <article className="flex max-w-xl flex-col gap-gutter-md md:gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+          <div className="reveal-stagger flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <Link
               href="/blog"
               className="inline-flex w-fit items-center gap-1 font-label text-mono-xs font-medium text-light-outline transition-colors duration-state-change hover:text-light-on-surface dark:text-dark-outline dark:hover:text-dark-on-surface md:text-label-md"
@@ -87,7 +87,7 @@ export default function ArticlePage({ params }: Props) {
             </h1>
           </div>
 
-          <div className="mdx-content flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div className="mdx-content reveal-stagger flex flex-col gap-gutter-md md:gap-gutter-lg">
             <MDXRemote
               source={post.content}
               components={mdxComponents}
@@ -119,7 +119,7 @@ export default function ArticlePage({ params }: Props) {
             />
           </div>
 
-          <div className="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md dark:border-dark-outline-variant">
+          <div className="reveal-up flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md dark:border-dark-outline-variant">
             <Link
               href="/blog"
               className="font-label text-label-md text-light-on-surface underline-offset-4 hover:underline dark:text-dark-on-surface"

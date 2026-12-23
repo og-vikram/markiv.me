@@ -24,7 +24,7 @@ export default function HomeClient({ posts }: { posts: PostMeta[] }) {
           id="panel-home"
           aria-labelledby="intro-heading"
           hidden={activeTab !== "home"}
-          className="flex max-w-xl flex-col gap-gutter-md md:gap-gutter-lg"
+          className="reveal-stagger flex max-w-xl flex-col gap-gutter-md md:gap-gutter-lg"
         >
           <h1
             id="intro-heading"
@@ -85,7 +85,7 @@ export default function HomeClient({ posts }: { posts: PostMeta[] }) {
           hidden={activeTab !== "blog"}
           className="flex max-w-xl flex-col gap-gutter-md md:gap-gutter-lg"
         >
-          <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+          <div className="reveal-up flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <h1 className="text-balance font-display text-display-mobile text-light-on-surface dark:text-dark-on-surface md:text-display-lg">
               Writing
             </h1>
